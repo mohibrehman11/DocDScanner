@@ -356,7 +356,8 @@ class DocumentRepositoryImpl @Inject constructor(
             documentDao.updatePageOrder(p.id, idx)
         }
         refreshCombinedOcr(page.documentId)
-        remaining.firstOrNull()?.let { firstPage ->
+        val firstPage = remaining.firstOrNull()
+        if (firstPage != null) {
             val newThumb = fileManager.generateThumbnail(firstPage.processedFilePath)
             documentDao.updateThumbnail(page.documentId, newThumb, System.currentTimeMillis())
         }
@@ -368,7 +369,8 @@ class DocumentRepositoryImpl @Inject constructor(
                 documentDao.updatePageOrder(pageId, index)
             }
             val pages = documentDao.getPagesForDocument(documentId)
-            pages.firstOrNull()?.let { firstPage ->
+            val firstPage = pages.firstOrNull()
+            if (firstPage != null) {
                 val newThumb = fileManager.generateThumbnail(firstPage.processedFilePath)
                 documentDao.updateThumbnail(documentId, newThumb, System.currentTimeMillis())
             }
