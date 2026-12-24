@@ -5,7 +5,12 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Monochrome Adaptive Icon for Android 13+ Material You Themed Icons -->
+    <!-- Monochrome Adaptive Icon scaled inside Android's 66dp circular safe zone -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
     <path
         android:fillColor="#00000000"
         android:pathData="M27,38 L27,30 Q27,28 29,28 L37,28 M71,28 L79,28 Q81,28 81,30 L81,38 M27,70 L27,78 Q27,80 29,80 L37,80 M71,80 L79,80 Q81,80 81,78 L81,70"
@@ -23,4 +28,5 @@
     <path
         android:fillColor="#000000"
         android:pathData="M37,43 L48,43 L48,56 L37,56 Z M54,44 L70,44 L70,47 L54,47 Z M54,50 L68,50 L68,53 L54,53 Z M26,60 L82,60 L82,63 L26,63 Z" />
+    </group>
 </vector>

@@ -5,7 +5,14 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Cyan Viewfinder Corner Brackets (inside 66dp adaptive safe zone: 21..87) -->
+    <!-- Scaled to 0.82 around center (54,54) so all viewfinder brackets stay inside Android's 66dp circular safe zone -->
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+
+    <!-- Cyan Viewfinder Corner Brackets -->
     <!-- Top-Left -->
     <path
         android:fillColor="#00000000"
@@ -80,4 +87,5 @@
     <path
         android:fillColor="#22D3EE"
         android:pathData="M25,60 L83,60 A1.1,1.1 0 0,1 83,62.2 L25,62.2 A1.1,1.1 0 0,1 25,60 Z" />
+    </group>
 </vector>
