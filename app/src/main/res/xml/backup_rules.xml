@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude sensitive scanned ID cards, documents, exports, and local DB from cloud backups -->
+    <exclude domain="file" path="documents" />
+    <exclude domain="file" path="exports" />
+    <exclude domain="database" path="." />
+</full-backup-content>

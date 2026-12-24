@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Cyan Viewfinder Corner Brackets (inside 66dp adaptive safe zone: 21..87) -->
+    <!-- Top-Left -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M26,38 L26,30 Q26,27 29,27 L37,27"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+    <!-- Top-Right -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M71,27 L79,27 Q82,27 82,30 L82,38"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+    <!-- Bottom-Left -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M26,70 L26,78 Q26,81 29,81 L37,81"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+    <!-- Bottom-Right -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M71,81 L79,81 Q82,81 82,78 L82,70"
+        android:strokeColor="#22D3EE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Crisp White Rounded ID Card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,35 L74,35 Q77,35 77,38 L77,70 Q77,73 74,73 L34,73 Q31,73 31,70 L31,38 Q31,35 34,35 Z" />
+
+    <!-- ID Portrait Badge Box -->
+    <path
+        android:fillColor="#DBEAFE"
+        android:pathData="M36,41 L49,41 Q51,41 51,43 L51,57 Q51,59 49,59 L36,59 Q34,59 34,57 L34,43 Q34,41 36,41 Z" />
+    <!-- Portrait Head -->
+    <path
+        android:fillColor="#1A56DB"
+        android:pathData="M42.5,45.5 A3.2,3.2 0 1,1 42.49,45.5 Z" />
+    <!-- Portrait Shoulders -->
+    <path
+        android:fillColor="#1A56DB"
+        android:pathData="M36.8,56.8 C36.8,53.2 39.2,51.6 42.5,51.6 C45.8,51.6 48.2,53.2 48.2,56.8 Z" />
+
+    <!-- Neat Document / ID Text Lines -->
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M55,43 L72,43 A1.6,1.6 0 0,1 72,46.2 L55,46.2 A1.6,1.6 0 0,1 55,43 Z" />
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M55,49.5 L69,49.5 A1.4,1.4 0 0,1 69,52.3 L55,52.3 A1.4,1.4 0 0,1 55,49.5 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M55,55.5 L66,55.5 A1.4,1.4 0 0,1 66,58.3 L55,58.3 A1.4,1.4 0 0,1 55,55.5 Z" />
+
+    <!-- Bottom MRZ Strip -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M35,64.5 L73,64.5 A1.5,1.5 0 0,1 73,67.5 L35,67.5 A1.5,1.5 0 0,1 35,64.5 Z" />
+
+    <!-- Glowing Cyan Scan Laser Line -->
+    <path
+        android:fillColor="#5522D3EE"
+        android:pathData="M24,58.5 L84,58.5 L84,63.5 L24,63.5 Z" />
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M25,60 L83,60 A1.1,1.1 0 0,1 83,62.2 L25,62.2 A1.1,1.1 0 0,1 25,60 Z" />
+</vector>

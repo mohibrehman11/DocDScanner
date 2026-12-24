@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="scanned_documents"
+        path="documents/" />
+    <files-path
+        name="exported_pdfs"
+        path="exports/" />
+    <cache-path
+        name="shared_cache"
+        path="share/" />
+</paths>

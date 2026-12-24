@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DocID Scanner</string>
+    <string name="app_tagline">Offline Document, ID Card &amp; OCR Scanner</string>
+    <string name="share_app_text">Scan documents, combine Front &amp; Back ID cards onto 1 PDF page, and extract text offline with zero watermarks using DocID Scanner:\nhttps://play.google.com/store/apps/details?id=app.docscanner.idcard.ocr</string>
+    <string name="privacy_policy_url">https://sites.google.com/view/docid-scanner-privacy-policy</string>
+    <string name="developer_more_apps_query">pub:Wishpool</string>
+</resources>
