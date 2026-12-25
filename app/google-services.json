@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "816939892647",
+    "project_id": "docidscanner-3ab7d",
+    "storage_bucket": "docidscanner-3ab7d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:816939892647:android:a66adffe9fd1bf7c0dc082",
+        "android_client_info": {
+          "package_name": "app.docscanner.idcard.ocr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAqK8Y9hUHQBVzqSIFZwf1UPbI3iCUd6mg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -12,6 +12,7 @@ import app.docscanner.idcard.ocr.domain.repository.DocumentRepository
 import app.docscanner.idcard.ocr.domain.repository.SettingsRepository
 import app.docscanner.idcard.ocr.domain.usecase.ExportPdfUseCase
 import app.docscanner.idcard.ocr.domain.usecase.RunOcrUseCase
+import app.docscanner.idcard.ocr.util.CrashReporter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +47,8 @@ class DocumentDetailViewModel @Inject constructor(
     private val documentRepository: DocumentRepository,
     private val settingsRepository: SettingsRepository,
     private val runOcrUseCase: RunOcrUseCase,
-    private val exportPdfUseCase: ExportPdfUseCase
+    private val exportPdfUseCase: ExportPdfUseCase,
+    private val crashReporter: CrashReporter
 ) : ViewModel() {
 
     private val documentId: Long = checkNotNull(savedStateHandle.get<Long>("documentId"))
@@ -97,7 +99,8 @@ class DocumentDetailViewModel @Inject constructor(
                 documentRepository.addPagesToDocument(documentId, uris, filter)
             }.onSuccess {
                 _events.emit(DocumentDetailEvent.ShowMessage("Added ${uris.size} page(s)"))
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_append_pages", err)
                 _events.emit(DocumentDetailEvent.ShowMessage("Failed to add pages"))
             }
             isProcessing.value = false
@@ -109,7 +112,8 @@ class DocumentDetailViewModel @Inject constructor(
             isProcessing.value = true
             runCatching {
                 documentRepository.applyFilterToPage(pageId, filter)
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_apply_filter", err)
                 _events.emit(DocumentDetailEvent.ShowMessage("Filter failed"))
             }
             isProcessing.value = false
@@ -121,7 +125,8 @@ class DocumentDetailViewModel @Inject constructor(
             isProcessing.value = true
             runCatching {
                 documentRepository.rotatePage(pageId, 90)
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_rotate_page", err)
                 _events.emit(DocumentDetailEvent.ShowMessage("Rotation failed"))
             }
             isProcessing.value = false
@@ -135,7 +140,8 @@ class DocumentDetailViewModel @Inject constructor(
                 documentRepository.applySignatureToPage(pageId, signatureBitmap)
             }.onSuccess {
                 _events.emit(DocumentDetailEvent.ShowMessage("Signature applied"))
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_apply_signature", err)
                 _events.emit(DocumentDetailEvent.ShowMessage("Could not apply signature"))
             }
             signatureBitmap.recycle()
@@ -188,7 +194,8 @@ class DocumentDetailViewModel @Inject constructor(
                 if (extracted.isBlank()) {
                     _events.emit(DocumentDetailEvent.ShowMessage("No readable text found on this page"))
                 }
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_ocr_extract", err)
                 _events.emit(DocumentDetailEvent.ShowMessage("Offline OCR failed"))
             }
             isRunningOcr.value = false
@@ -218,6 +225,7 @@ class DocumentDetailViewModel @Inject constructor(
             runCatching {
                 exportPdfUseCase.exportSingle(documentId, options)
             }.onSuccess { file ->
+                crashReporter.logBreadcrumb("pdf_export_success")
                 _events.emit(
                     DocumentDetailEvent.PdfExportReady(
                         file = file,
@@ -226,6 +234,7 @@ class DocumentDetailViewModel @Inject constructor(
                     )
                 )
             }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_pdf_export", err)
                 _events.emit(
                     DocumentDetailEvent.ShowMessage(err.localizedMessage ?: "PDF export failed")
                 )
@@ -240,7 +249,8 @@ class DocumentDetailViewModel @Inject constructor(
                 exportPdfUseCase.saveToDeviceUri(file, targetUri)
             }.onSuccess {
                 _events.emit(DocumentDetailEvent.ShowMessage("PDF saved to device storage"))
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("detail_pdf_save_saf", err)
                 _events.emit(DocumentDetailEvent.ShowMessage("Failed to save PDF"))
             }
         }

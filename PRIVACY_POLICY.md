@@ -15,10 +15,11 @@ DocID Scanner ("the App") is designed with a strict **offline-first, privacy-fir
 - **Internet & Network State:** Used exclusively for displaying advertisements (Google AdMob), gathering ad privacy consent (Google UMP), and Play Store review/share links.
 - **Advertising ID (`AD_ID`):** Used by Google AdMob in accordance with your regional consent settings (GDPR/CCPA).
 
-## 3. Advertising & Consent (Google AdMob & UMP)
+## 3. Advertising, Diagnostics & Consent (Google AdMob, UMP & Firebase)
 - The App displays ads via **Google AdMob** to keep all core scanning, ID card, OCR, and PDF tools free with zero forced watermarks.
 - Users in applicable regions (EEA, UK, and certain US states) are shown Google's User Messaging Platform (UMP) consent dialog and can update their ad privacy choices at any time in **Settings → Manage Ad Privacy Choices**.
-- Google's privacy policy for advertising is available at: https://policies.google.com/technologies/ads
+- The App uses **Firebase Crashlytics** and **Firebase Analytics** solely for crash diagnostics and aggregate app stability metrics. No scanned documents, ID cards, or OCR text are ever included in crash logs or analytics events.
+- Google's privacy policy for advertising and Firebase is available at: https://policies.google.com/technologies/ads
 
 ## 4. Data Deletion
 - Because all scans live strictly on your device, deleting a document inside the App immediately removes its local image files, thumbnails, and OCR index. Uninstalling the App removes all remaining local data.

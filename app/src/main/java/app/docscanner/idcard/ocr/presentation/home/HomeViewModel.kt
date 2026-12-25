@@ -9,6 +9,7 @@ import app.docscanner.idcard.ocr.domain.repository.DocumentRepository
 import app.docscanner.idcard.ocr.domain.repository.SettingsRepository
 import app.docscanner.idcard.ocr.domain.usecase.CreateDocumentUseCase
 import app.docscanner.idcard.ocr.domain.usecase.ObserveDocumentsUseCase
+import app.docscanner.idcard.ocr.util.CrashReporter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -44,7 +45,8 @@ class HomeViewModel @Inject constructor(
     private val observeDocumentsUseCase: ObserveDocumentsUseCase,
     private val createDocumentUseCase: CreateDocumentUseCase,
     private val documentRepository: DocumentRepository,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val crashReporter: CrashReporter
 ) : ViewModel() {
 
     private val searchQuery = MutableStateFlow("")
@@ -99,8 +101,10 @@ class HomeViewModel @Inject constructor(
                     initialFilter = defaultFilter
                 )
             }.onSuccess { docId ->
+                crashReporter.logBreadcrumb("home_scan_saved")
                 _events.emit(HomeEvent.OpenDocument(docId))
             }.onFailure { err ->
+                crashReporter.recordNonFatal("home_scan_import", err)
                 _events.emit(HomeEvent.ShowMessage(err.localizedMessage ?: "Failed to save scan"))
             }
             isImporting.value = false

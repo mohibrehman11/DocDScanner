@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.docscanner.idcard.ocr.domain.usecase.CreateDocumentUseCase
+import app.docscanner.idcard.ocr.util.CrashReporter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,7 +31,8 @@ sealed interface IdCardWizardEvent {
 
 @HiltViewModel
 class IdCardViewModel @Inject constructor(
-    private val createDocumentUseCase: CreateDocumentUseCase
+    private val createDocumentUseCase: CreateDocumentUseCase,
+    private val crashReporter: CrashReporter
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(IdCardWizardUiState())
@@ -73,8 +75,10 @@ class IdCardViewModel @Inject constructor(
                     expiryDateMillis = state.expiryDateMillis
                 )
             }.onSuccess { docId ->
+                crashReporter.logBreadcrumb("id_card_sheet_created")
                 _events.emit(IdCardWizardEvent.Created(docId))
             }.onFailure { err ->
+                crashReporter.recordNonFatal("id_card_sheet_create", err)
                 _events.emit(
                     IdCardWizardEvent.Error(err.localizedMessage ?: "Failed to create ID Card sheet")
                 )

@@ -9,6 +9,7 @@ import app.docscanner.idcard.ocr.domain.model.ScannedDocument
 import app.docscanner.idcard.ocr.domain.repository.DocumentRepository
 import app.docscanner.idcard.ocr.domain.usecase.ExportPdfUseCase
 import app.docscanner.idcard.ocr.domain.usecase.ObserveDocumentsUseCase
+import app.docscanner.idcard.ocr.util.CrashReporter
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,7 +42,8 @@ sealed interface ToolsEvent {
 class ToolsViewModel @Inject constructor(
     observeDocumentsUseCase: ObserveDocumentsUseCase,
     private val exportPdfUseCase: ExportPdfUseCase,
-    private val documentRepository: DocumentRepository
+    private val documentRepository: DocumentRepository,
+    private val crashReporter: CrashReporter
 ) : ViewModel() {
 
     private val selectedIds = MutableStateFlow<Set<Long>>(emptySet())
@@ -108,10 +110,12 @@ class ToolsViewModel @Inject constructor(
                 )
                 file to fileName
             }.onSuccess { (file, name) ->
+                crashReporter.logBreadcrumb("tools_pdf_merge_success")
                 selectedIds.value = emptySet()
                 refreshStorageUsage()
                 _events.emit(ToolsEvent.MergedPdfReady(file, name))
             }.onFailure { err ->
+                crashReporter.recordNonFatal("tools_pdf_merge", err)
                 _events.emit(ToolsEvent.Message(err.localizedMessage ?: "Merge failed"))
             }
             isBusy.value = false
@@ -124,7 +128,8 @@ class ToolsViewModel @Inject constructor(
                 exportPdfUseCase.saveToDeviceUri(file, targetUri)
             }.onSuccess {
                 _events.emit(ToolsEvent.Message("Merged PDF saved to device"))
-            }.onFailure {
+            }.onFailure { err ->
+                crashReporter.recordNonFatal("tools_pdf_save_saf", err)
                 _events.emit(ToolsEvent.Message("Unable to save PDF"))
             }
         }
